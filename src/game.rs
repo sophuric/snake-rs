@@ -68,14 +68,17 @@ impl From<GameEndReason> for GameEndState {
 }
 
 impl Game {
-    pub fn random_apple_position(&mut self) -> Position {
+    pub fn random_apple_position(&mut self) -> Option<Position> {
         let empty_cells: Vec<_> = self
             .cells()
             .filter(|x| x.1 == CellState::Empty)
             .map(|x| x.0)
             .collect();
+        if empty_cells.is_empty() {
+            return None;
+        }
         self.apple_position = empty_cells[self.rng.random_range(0..empty_cells.len())];
-        self.apple_position
+        Some(self.apple_position)
     }
 
     pub fn new(game_size: Position, wrap_around: bool, grace_period: u32) -> Game {
@@ -118,7 +121,7 @@ impl Game {
         {
             return Lose.into();
         }
-        if self.snake.cells.len() >= (self.size.x * self.size.y) as usize {
+        if self.snake.cells.len() >= (self.size.x * self.size.y) as usize - 1 {
             return Win.into();
         }
         GameEndState::Continue
@@ -173,7 +176,7 @@ impl Game {
             self.snake.cells.pop_back();
         }
 
-        state
+        self.get_game_end_state()
     }
 
     pub fn buffer_input(&mut self, dir: Direction) -> bool {
