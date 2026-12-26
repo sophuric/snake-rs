@@ -58,8 +58,6 @@ fn main() -> Result<(), Box<dyn Error>> {
 
     let mut game = Game::new(game_size, WRAP_AROUND, GRACE_PERIOD);
 
-    game.snake.length = 100;
-
     'main_loop: loop {
         for event_pair in &mut stdin {
             let (event, _) = event_pair?;

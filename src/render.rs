@@ -10,8 +10,8 @@ pub fn render(game: &Game, output: &mut impl std::io::Write) -> Result<(), std::
         let cell_bounds = to_terminal_position(position);
         for vert_offset in 0..cell_bounds.size.y {
             let color = match cell {
-                game::CellState::Snake { .. } => color::LightGreen.fg_str(),
-                game::CellState::SnakeHead => color::LightYellow.fg_str(),
+                game::CellState::Snake { .. } => color::LightGreen.bg_str(),
+                game::CellState::SnakeHead => color::LightYellow.bg_str(),
                 game::CellState::Apple => color::LightRed.bg_str(),
                 _ => "",
             };
