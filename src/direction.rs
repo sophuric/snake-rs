@@ -1,6 +1,5 @@
 use std::ops::{Add, Neg, Sub};
 
-use num::One;
 use termion::event::Key::{self, Char};
 
 use crate::{
