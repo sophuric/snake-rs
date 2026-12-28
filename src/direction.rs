@@ -4,7 +4,7 @@ use termion::event::Key::{self, Char};
 
 use crate::{
     direction::Direction::{Down, Left, Right, Up},
-    util::Position,
+    position::Position,
 };
 
 #[derive(Debug, Copy, Clone, PartialEq, Eq)]

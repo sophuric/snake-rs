@@ -2,12 +2,11 @@ use termion::{color, cursor, style::Reset};
 
 use crate::{
     game::{self, Game},
-    to_terminal_position,
 };
 
 pub fn render(game: &Game, output: &mut impl std::io::Write) -> Result<(), std::io::Error> {
     for (position, cell) in game.cells() {
-        let cell_bounds = to_terminal_position(position);
+        let cell_bounds = position.to_terminal_cell_bounds();
         for vert_offset in 0..cell_bounds.size.y {
             let color = match cell {
                 game::CellState::Snake { .. } => color::LightGreen.bg_str(),

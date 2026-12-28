@@ -4,11 +4,8 @@ use rand::{Rng, RngExt, rngs::ThreadRng};
 
 use crate::{
     direction::Direction,
-    game::GameEndReason::{Lose, Win},
-    util::Position,
+    game::GameEndReason::{Lose, Win}, position::Position, wrap::wrap_around_once,
 };
-
-use crate::util::wrap_around_once;
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Snake {
